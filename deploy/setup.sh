@@ -99,13 +99,15 @@ OTHER="$(ss -ltnpH '( sport = :80 or sport = :443 )' | grep -v caddy || true)"
 if [ -n "$OTHER" ]; then
   echo 'A web server already runs here. Its other sites are left alone:'; echo "$OTHER"
   HTTPS=; CONF=/etc/nginx/conf.d/haltward.conf
+  # Read once into a variable: "nginx -T | grep -q" fails under pipefail when grep stops reading early.
+  LIVE="$(nginx -T 2>/dev/null || true)"
   if [ -f "$CONF" ]; then echo "Kept $CONF"; HTTPS="$(grep -q ssl_certificate "$CONF" && echo yes || true)"
-  elif nginx -T 2>/dev/null | grep -q ssl_preread; then die 'the app runs, but port 443 here belongs to an nginx SNI router. Use deploy/nginx-sni.conf, and never certbot --nginx.'
+  elif grep -q ssl_preread <<<"$LIVE"; then die 'the app runs, but port 443 here belongs to an nginx SNI router. Use deploy/nginx-sni.conf, and never certbot --nginx.'
   elif [ -n "$DOMAIN" ] && command -v nginx >/dev/null && [ -d /etc/nginx/conf.d ] && nginx -t 2>/dev/null; then
-    if nginx -T 2>/dev/null | grep -E '^[[:space:]]*server_name' | grep -qwF "$DOMAIN"; then die "nginx already has a site for $DOMAIN. Choose another domain or remove that one first."; fi
+    NAMES="$(grep -oE 'server_name[^;]+' <<<"$LIVE" || true)"; if grep -qwF "$DOMAIN" <<<"$NAMES"; then die "nginx already has a site for $DOMAIN. Choose another domain or remove that one first."; fi
     grep -v '^#' "$APP/nginx.conf" | sed "s/haltward\.example/$DOMAIN/" > "$CONF"
     if ! WHY="$(nginx -t 2>&1)"; then rm -f "$CONF"; echo "$WHY"; die 'nginx refused the new site. It was removed again.'; fi
-    if ! nginx -T 2>/dev/null | grep -qwF "$DOMAIN"; then rm -f "$CONF"; die 'this nginx does not read /etc/nginx/conf.d. Add deploy/nginx.conf by hand.'; fi
+    LIVE="$(nginx -T 2>/dev/null || true)"; if ! grep -qwF "$DOMAIN" <<<"$LIVE"; then rm -f "$CONF"; die 'this nginx does not read /etc/nginx/conf.d. Add deploy/nginx.conf by hand.'; fi
     if command -v getenforce >/dev/null && [ "$(getenforce)" != Disabled ]; then setsebool -P httpd_can_network_connect 1; fi # lets nginx reach the app
     systemctl reload nginx; echo "Added $CONF"
   else die 'the app runs, but no site was added. Give a domain, or use deploy/nginx.conf by hand.'; fi
