@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio · Haltward</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/studio.css">
+</head>
+<body class="studio">
+<main class="desk">
+  <a class="home" href="/"><img src="/logo.svg" alt="" width="34" height="26">Haltward</a>
+  <form id="login" hidden>
+    <h1>Studio</h1>
+    <label for="password">Kata sandi</label>
+    <div class="field"><input id="password" type="password" autocomplete="current-password" required maxlength="200"><button type="button" class="show" id="show" aria-pressed="false">Lihat</button></div>
+    <button class="btn" id="enter">Masuk</button><p class="msg" id="login-msg" role="status"></p>
+  </form>
+  <form id="edit" hidden>
+    <h1>Alamat kontrak</h1>
+    <p class="state" id="state"></p>
+    <label for="address">CA di jaringan Ink</label>
+    <input id="address" type="text" placeholder="0x…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" aria-describedby="msg">
+    <p class="msg" id="msg" role="status"></p>
+    <div class="acts"><button class="btn" id="save">Cek dan tampilkan</button><button class="btn plain" type="button" id="anyway" hidden>Tetap tampilkan</button></div>
+    <div class="foot-acts"><button type="button" class="text" id="remove">Hapus CA dari website</button><button type="button" class="text" id="leave">Keluar</button></div>
+  </form>
+</main>
+<script type="module" src="/studio.js"></script>
+</body></html>

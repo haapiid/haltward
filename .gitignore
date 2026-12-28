@@ -1,0 +1,12 @@
+node_modules/
+# Private: password hash and contract address of the running site
+studio-data/
+# Local notes, recordings, raw downloads, old designs, build output
+CATATAN.md
+recorder/data*/
+backtest/data*/
+site-v*/
+deploy/*.tar.gz
+# 23 MB of source photos and models; see art/README.md for where they come from
+art/src/
+*.log

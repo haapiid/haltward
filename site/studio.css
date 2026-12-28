@@ -1,0 +1,15 @@
+.studio{min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:#4b8fe0 url(/img/sky.webp) center/cover fixed}
+.desk{width:min(560px,100%);background:#fff;padding:clamp(24px,5vw,44px)}
+.home{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:19px;min-height:44px}
+.desk form{margin-top:22px;display:grid;gap:12px}.desk [hidden]{display:none!important}
+.desk h1{font-size:clamp(34px,7vw,46px);line-height:1.05;margin-bottom:6px}
+.desk label{font-weight:500}
+.desk input{width:100%;min-width:0;min-height:52px;padding:0 14px;border:1.5px solid #878d99;background:#fff;color:var(--ink);font:16px Inter Tight,sans-serif;border-radius:0}
+.desk #address{font:15px ui-monospace,Consolas,monospace}
+.desk input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.field{position:relative}.field input{padding-right:84px}.show{position:absolute;right:4px;top:4px;height:44px;padding:0 14px;color:var(--deep);font-weight:500}
+.desk .btn{justify-self:start;min-width:170px}.btn.plain{background:var(--soft);color:var(--ink)}.btn.plain:hover{background:var(--line)}
+.msg{min-height:1.4em;font-size:15.5px;color:var(--mute);overflow-wrap:anywhere}.msg[data-kind=bad]{color:#b32a18}.msg[data-kind=good]{color:#0c6b43}
+.state{padding:12px 14px;background:var(--soft);overflow-wrap:anywhere;margin-bottom:6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.foot-acts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.text{min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}.text:hover{color:var(--ink)}

@@ -1,0 +1,285 @@
+{
+ "made": "2026-12-28T14:48:09.789Z",
+ "tvl": 1000000,
+ "params": {
+  "baseFee": 0.003,
+  "maxFee": 0.5,
+  "watchGap": 0.0075,
+  "watchMove": 0.02,
+  "decaySeconds": 600,
+  "stepSeconds": 5,
+  "minProfit": 1
+ },
+ "fine": {
+  "from": "2026-12-11",
+  "to": "2026-12-28",
+  "stocks": 8,
+  "cases": [
+   {
+    "name": "Flat 0.30%",
+    "botPerYear": 19181.99546781579,
+    "auctions": 0,
+    "raised": 0,
+    "bySymbol": {
+     "NVDA": 17176,
+     "TSLA": 9731,
+     "AAPL": 2100,
+     "SPCX": 11062,
+     "ANT": 46728,
+     "PLTR": 9573,
+     "MSTR": 50951,
+     "NFLX": 6135
+    }
+   },
+   {
+    "name": "Flat 1.00%",
+    "botPerYear": 9804.514255429998,
+    "auctions": 0,
+    "raised": 0,
+    "bySymbol": {
+     "NVDA": 9127,
+     "TSLA": 5087,
+     "AAPL": 1058,
+     "SPCX": 5858,
+     "ANT": 23366,
+     "PLTR": 4216,
+     "MSTR": 26813,
+     "NFLX": 2912
+    }
+   },
+   {
+    "name": "Haltward",
+    "botPerYear": 8744.448661623204,
+    "auctions": 765,
+    "raised": 0.03628951580632253,
+    "bySymbol": {
+     "NVDA": 9526,
+     "TSLA": 5034,
+     "AAPL": 1601,
+     "SPCX": 6076,
+     "ANT": 17705,
+     "PLTR": 5154,
+     "MSTR": 21740,
+     "NFLX": 3119
+    }
+   },
+   {
+    "name": "Haltward, price one candle late",
+    "botPerYear": 19181.99546781579,
+    "auctions": 0,
+    "raised": 0,
+    "bySymbol": {
+     "NVDA": 17176,
+     "TSLA": 9731,
+     "AAPL": 2100,
+     "SPCX": 11062,
+     "ANT": 46728,
+     "PLTR": 9573,
+     "MSTR": 50951,
+     "NFLX": 6135
+    }
+   }
+  ]
+ },
+ "long": {
+  "from": "2026-06-03",
+  "to": "2026-12-28",
+  "stocks": 8,
+  "cases": [
+   {
+    "name": "Flat 0.30%",
+    "botPerYear": 34613.59319500558,
+    "auctions": 0,
+    "raised": 0,
+    "bySymbol": {
+     "NVDA": 26221,
+     "TSLA": 20487,
+     "AAPL": 5777,
+     "SPCX": 53714,
+     "ANT": 94533,
+     "PLTR": 30728,
+     "MSTR": 76230,
+     "NFLX": 11023
+    }
+   },
+   {
+    "name": "Flat 1.00%",
+    "botPerYear": 22616.830959722625,
+    "auctions": 0,
+    "raised": 0,
+    "bySymbol": {
+     "NVDA": 18324,
+     "TSLA": 13632,
+     "AAPL": 3466,
+     "SPCX": 35131,
+     "ANT": 56860,
+     "PLTR": 20419,
+     "MSTR": 50612,
+     "NFLX": 6383
+    }
+   },
+   {
+    "name": "Haltward",
+    "botPerYear": 5853.851137925191,
+    "auctions": 5665,
+    "raised": 0.025869706185896558,
+    "bySymbol": {
+     "NVDA": 4818,
+     "TSLA": 4260,
+     "AAPL": 1780,
+     "SPCX": 7993,
+     "ANT": 13379,
+     "PLTR": 5368,
+     "MSTR": 11941,
+     "NFLX": 2541
+    }
+   },
+   {
+    "name": "Haltward, price one candle late",
+    "botPerYear": 34613.59319500558,
+    "auctions": 0,
+    "raised": 0,
+    "bySymbol": {
+     "NVDA": 26221,
+     "TSLA": 20487,
+     "AAPL": 5777,
+     "SPCX": 53714,
+     "ANT": 94533,
+     "PLTR": 30728,
+     "MSTR": 76230,
+     "NFLX": 11023
+    }
+   }
+  ]
+ },
+ "sweep": {
+  "from": "2026-12-11",
+  "to": "2026-12-28",
+  "stocks": 8,
+  "cases": [
+   {
+    "name": "Trigger 0.40%",
+    "botPerYear": 6719.234130237601,
+    "auctions": 5650,
+    "raised": 0.2710084033613445,
+    "bySymbol": {
+     "NVDA": 7388,
+     "TSLA": 3867,
+     "AAPL": 1175,
+     "SPCX": 4511,
+     "ANT": 13701,
+     "PLTR": 4158,
+     "MSTR": 16404,
+     "NFLX": 2551
+    }
+   },
+   {
+    "name": "Trigger 0.50%",
+    "botPerYear": 6974.025343810443,
+    "auctions": 3236,
+    "raised": 0.15513705482192877,
+    "bySymbol": {
+     "NVDA": 7554,
+     "TSLA": 4067,
+     "AAPL": 1097,
+     "SPCX": 4776,
+     "ANT": 14368,
+     "PLTR": 4200,
+     "MSTR": 17072,
+     "NFLX": 2657
+    }
+   },
+   {
+    "name": "Trigger 0.75%",
+    "botPerYear": 8744.448661623204,
+    "auctions": 765,
+    "raised": 0.03628951580632253,
+    "bySymbol": {
+     "NVDA": 9526,
+     "TSLA": 5034,
+     "AAPL": 1601,
+     "SPCX": 6076,
+     "ANT": 17705,
+     "PLTR": 5154,
+     "MSTR": 21740,
+     "NFLX": 3119
+    }
+   },
+   {
+    "name": "Trigger 1.00%",
+    "botPerYear": 11339.112680425587,
+    "auctions": 246,
+    "raised": 0.011529611844737895,
+    "bySymbol": {
+     "NVDA": 12145,
+     "TSLA": 5898,
+     "AAPL": 1853,
+     "SPCX": 7685,
+     "ANT": 22784,
+     "PLTR": 7279,
+     "MSTR": 29010,
+     "NFLX": 4060
+    }
+   },
+   {
+    "name": "Trigger 2.00%",
+    "botPerYear": 16837.563085484664,
+    "auctions": 16,
+    "raised": 0.0007753101240496198,
+    "bySymbol": {
+     "NVDA": 16341,
+     "TSLA": 8180,
+     "AAPL": 2100,
+     "SPCX": 11062,
+     "ANT": 36606,
+     "PLTR": 9573,
+     "MSTR": 45642,
+     "NFLX": 5198
+    }
+   }
+  ]
+ },
+ "real": [
+  {
+   "symbol": "AAPL",
+   "hours": 1072,
+   "from": "2026-11-13",
+   "median": 0.0023616994842982075,
+   "p95": 0.013137733727078604,
+   "max": -0.06555836690415939,
+   "maxAt": "2026-12-14T10:00:00.000Z",
+   "watchShare": 0.10727611940298508
+  }
+ ],
+ "resolution": {
+  "from": "2026-12-25",
+  "to": "2026-12-28",
+  "steps": [
+   {
+    "minutes": 1,
+    "flat": 46.771558208682706,
+    "guard": 35.6219163846834
+   },
+   {
+    "minutes": 5,
+    "flat": 59.288551181326795,
+    "guard": 32.084728719689785
+   },
+   {
+    "minutes": 15,
+    "flat": 65.93602595095058,
+    "guard": 27.371507000371857
+   },
+   {
+    "minutes": 60,
+    "flat": 69.94487992960063,
+    "guard": 20.605777698038665
+   }
+  ]
+ },
+ "halts": {
+  "daysRead": 148,
+  "total": 9900,
+  "ours": []
+ }
+}

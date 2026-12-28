@@ -1,0 +1,37 @@
+{
+  "name": "haltward",
+  "version": "0.1.1",
+  "description": "Live signal board for tokenized-stock pools on Ink: pool price vs perps vs exchange, trading halts, and an LP loss simulator.",
+  "keywords": [
+    "tokenized-stocks",
+    "trading-halt",
+    "liquidity",
+    "amm",
+    "defi",
+    "ink",
+    "xstocks",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haapiid/haltward.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "haltward": "bin/haltward.js"
+  },
+  "files": [
+    "bin",
+    "core",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node server/server.mjs",
+    "record": "node recorder/record.mjs",
+    "test": "node --test"
+  }
+}

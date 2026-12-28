@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Haltward</title>
+<meta name="description" content="A live signal board for tokenized-stock pools on Ink.">
+<meta name="theme-color" content="#1F6FE5">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/vendor/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/vendor/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="page" id="top">
+<div class="full first">
+<header class="hero" id="hero">
+  <canvas class="tear" id="tear1" aria-hidden="true"></canvas>
+  <nav class="nav" aria-label="Main">
+    <div class="brand"><a href="#top"><svg viewBox="29 31 562 409" aria-hidden="true"><path d="M52 32H114Q134 32 134 50V248C134 262 141 269 152 267C166 267 174 260 174 246V52Q176 32 196 31H306Q327 32 327 50V318C327 345 334 360 342 360C351 360 358 345 357 318V48Q358 31 374 31L438 32Q459 33 459 50V318C459 345 464 360 472 360C481 360 490 345 489 318V50Q490 32 508 32H572Q591 32 591 50V320C591 360 585 402 574 414C562 430 547 440 530 440H200C184 440 177 424 174 406V338C173 326 165 322 153 322C141 322 134 328 134 340V410C134 428 122 440 104 440H57C40 440 29 428 29 414V50Q30 33 52 32Z" fill="currentColor"/></svg>Haltward</a><button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i></button>
+      <div class="links" id="links" hidden><a href="#board">Board</a><a href="#rules">Rules</a><a href="#simulator">Simulator</a><a href="#replay">Replay</a><a href="#halts">Halts</a><a href="#terminal">Terminal</a></div></div>
+    <a class="btn" href="#board">See the board</a>
+  </nav>
+  <a class="tagline" id="hero-tag" href="#board"><i class="dot"></i><span>Reading prices</span></a>
+  <div class="ca" id="ca"><span>CA</span><a id="ca-short" target="_blank" rel="noopener">not published yet</a><button type="button" id="ca-copy" hidden>Copy</button></div>
+</header>
+
+<section class="intro reveal">
+  <h1><span class="ln"><span>The stock stops.</span></span><span class="ln"><span>The token doesn’t.</span></span></h1>
+  <div class="say"><p class="now"><i class="dot" id="now-dot"></i><span id="now">Reading exchange hours</span></p>
+  <p class="sub">When a price goes stale, bots take the difference from the pool. Haltward raises the signal.</p></div>
+</section>
+
+<div class="tape" id="tape" aria-hidden="true"></div>
+</div>
+
+<section class="full board reveal" id="board">
+  <div class="head"><h2>The board</h2><p id="board-text" aria-live="polite">Reading prices…</p></div>
+  <div class="cols">
+    <div class="list"><table><thead><tr><th scope="col">Stock</th><th scope="col">Pool</th><th scope="col">Perp</th><th scope="col" class="wide">Exchange</th><th scope="col">Gap</th><th scope="col" class="wide">Fee</th><th scope="col">Signal</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <aside class="chosen" id="chosen" data-signal="unknown"><p class="sig"><i class="dot"></i><span id="pick-state">–</span></p><h3 id="pick-name">–</h3><svg id="spark" viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="Recent price"><path class="area"/><path class="line"/></svg><p class="cap">Perp price, last 48 hours</p><p id="why" aria-live="polite"></p><a id="pool-link" target="_blank" rel="noopener" hidden></a></aside>
+  </div>
+</section>
+
+<section class="feat" id="feat">
+  <div class="art" id="art" data-room="rules">
+    <div class="sky"></div>
+    <img class="cut" data-room="rules" id="lamp" src="/img/clear.webp" alt="A stock exchange board with three lamps: clear, watch and halt"><img class="cut" data-room="simulator" src="/img/scale.webp" alt="A balance scale with coins in both pans" decoding="async"><img class="cut" data-room="replay" src="/img/ticker.webp" alt="An old stock ticker printing a paper tape" decoding="async"><img class="cut" data-room="halts" src="/img/bell.webp" alt="A stock exchange bell with a red halt plate" decoding="async">
+    <figure class="chart"><div><figcaption id="chart-title"></figcaption><div class="bars" id="bars"></div></div></figure>
+  </div>
+  <div class="copy">
+    <nav class="tabs" id="tabs" aria-label="How it works"><a href="#rules">Rules</a><a href="#simulator">Simulator</a><a href="#replay">Replay</a><a href="#halts">Halts</a></nav>
+
+    <article class="panel" id="rules"><h2>Three signals set the fee</h2><p class="lead" id="rule-lead"></p>
+      <div class="seg" id="rule-tabs" role="group" aria-label="Signals"><button type="button" data-rule="clear"><i class="dot"></i>Clear</button><button type="button" data-rule="watch"><i class="dot"></i>Watch</button><button type="button" data-rule="halt"><i class="dot"></i>Halt</button></div>
+      <dl class="facts" id="rule-text" aria-live="polite"></dl></article>
+
+    <article class="panel" id="simulator"><h2>One jump, two pools</h2><p class="lead">Send the same price jump into two identical pools and see what the bots take from each.</p>
+      <div class="sliders"><label for="jump">Price jump <output id="jump-out" for="jump"></output></label><input id="jump" type="range" min="-30" max="30" step="1" value="8"><label for="tvl">Pool size <output id="tvl-out" for="tvl"></output></label><input id="tvl" type="range" min="4" max="7" step="0.1" value="6"><label for="error">Reference price misses <output id="error-out" for="error"></output></label><input id="error" type="range" min="0" max="100" step="5" value="0"></div>
+      <div class="act"><button id="run" class="btn" type="button">Send the jump</button><p id="verdict" role="status"></p></div></article>
+
+    <article class="panel" id="replay"><h2>On real prices it helps less</h2><p class="lead">Bots follow every small step, so the finer the price data, the less Haltward saves. One-minute prices are the closest to real life.</p>
+      <dl class="facts"><div><dt>Tested on</dt><dd id="found">Reading results…</dd></div><div><dt>Weak point</dt><dd>If the reference price arrives after the bots, nothing is saved at all.</dd></div><div id="rec-row" hidden><dt>Next test</dt><dd id="recording"></dd></div></dl></article>
+
+    <article class="panel" id="halts"><h2 id="halt-title">Halted right now</h2><p class="lead" id="halt-text">Reading the Nasdaq halt feed…</p>
+      <label class="find" for="find">Find a symbol<input id="find" type="search" autocomplete="off" spellcheck="false" maxlength="8"></label><ul id="halt-rows" tabindex="0" aria-label="Halted symbols"></ul></article>
+  </div>
+</section>
+
+<div class="full last">
+<section class="band reveal" id="terminal">
+  <canvas class="tear" id="tear2" aria-hidden="true"></canvas>
+  <div class="over"><h2>The same board, one command away</h2>
+    <div class="term"><div class="seg dark" id="cmds" role="group" aria-label="Commands"><button type="button" data-cmd="status">status</button><button type="button" data-cmd="watch">watch</button><button type="button" data-cmd="sim">sim</button></div><pre id="screen" tabindex="0" aria-label="Command output"></pre>
+    <div class="line"><code id="cmd"></code><button type="button" class="btn" id="copy">Copy</button></div></div>
+    <p class="note">Needs Node.js 20 or newer. Nothing else to install.</p></div>
+</section>
+<footer class="foot"><p><span id="ca-foot">Haltward has no token yet, so any token using this name is not ours.</span> The stock tokens on the board are xStocks, not made by Haltward.</p><p>Prices from DexScreener, Hyperliquid and Yahoo Finance. Share rates from Ink. Halts from Nasdaq Trader. Not affiliated with any of them, Ink or xStocks. Not financial advice.</p></footer>
+</div>
+</div>
+<script type="module" src="/app.js"></script>
+</body></html>
