@@ -18,7 +18,8 @@ if [ -z "$DOMAIN" ] && [ -f "$DATA/domain" ]; then DOMAIN="$(cat "$DATA/domain")
 if [ -n "$DOMAIN" ]; then [[ "$DOMAIN" =~ ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$ ]] || die "'$DOMAIN' is not a domain. Leave out https:// and any slash."; fi
 
 say 'Packages'
-if [ "$OS" = apt ]; then export DEBIAN_FRONTEND=noninteractive; apt-get update -q; apt-get install -y -q ca-certificates curl xz-utils
+if command -v curl >/dev/null && command -v tar >/dev/null && command -v xz >/dev/null; then echo 'Nothing to install.' # leaves a shared server's packages as they are
+elif [ "$OS" = apt ]; then export DEBIAN_FRONTEND=noninteractive; apt-get update -q; apt-get install -y -q ca-certificates curl xz-utils
 else dnf install -y -q ca-certificates curl tar xz; fi
 
 say 'Node.js'
