@@ -1,15 +1,22 @@
-// Stock tokens on Ink. Pools trade the wrapped token, whose addresses come from the
-// issuer's own list: https://api.xstocks.fi/api/v2/public/assets (network "Ink", wrapperAddressV2).
-// Only stocks with a usable pool are listed: in December 2026 the RDDT and GME pools were nearly empty on one side.
-// One wrapped token is not always one share. See rates() in sources.js.
-export const NETWORK = { id: 'ink', name: 'Ink', rpc: ['https://rpc-gel.inkonchain.com', 'https://rpc-qnd.inkonchain.com'] };
+// Robinhood Stock Tokens on Robinhood Chain. Every address below runs Robinhood's own token contract: they all
+// share the beacon 0xe10b6f6b275de231345c20d14ab812db62151b00 (checked on chain, December 2026).
+// Only stocks with a perp and a deep pool that trades every day are listed.
+// One token is not always one share. See rates() in sources.js.
+// The last RPC is Robinhood's own. Some internet providers block it, so it is not the first choice.
+export const NETWORK = { id: 'robinhood', name: 'Robinhood Chain', explorer: 'https://robinhoodchain.blockscout.com',
+  rpc: ['https://robinhood-rpc.publicnode.com', 'https://4663.rpc.thirdweb.com', 'https://rpc.mainnet.chain.robinhood.com'] };
 export const STOCKS = [
-  ['NVDA', 'NVIDIA', '0xa8ddb5cd96b5222afe198316e9a57caa642850d5'],
-  ['TSLA', 'Tesla', '0xc3fdbe3a68ee5de461d30415a8165cf9aefe1171'],
-  ['AAPL', 'Apple', '0x943bf64d566c32a2bcd41ac92fb63c111cc9de8f'],
-  ['SPCX', 'SpaceX', '0x8e2eed8b8b5e13ea7bf38e50d7821d2c57309072'],
-  ['ANT', 'Anthropic', '0xabec6aeab037b77c09a2a99264f9c81a35b02649'],
-  ['PLTR', 'Palantir', '0x4a2df09536f62341c9f946427d16414c04e21342'],
-  ['MSTR', 'Strategy', '0x30987adf0b11dc698438a99ba04ec3a1ab2c7eab'],
-  ['NFLX', 'Netflix', '0x7d87fd6a379714194a797c0bbb8b40c30d250856'],
+  ['NVDA', 'NVIDIA', '0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC'],
+  ['TSLA', 'Tesla', '0x322F0929c4625eD5bAd873c95208D54E1c003b2d'],
+  ['AAPL', 'Apple', '0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9'],
+  ['GOOGL', 'Alphabet', '0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3'],
+  ['AMZN', 'Amazon', '0x12f190a9F9d7D37a250758b26824B97CE941bF54'],
+  ['META', 'Meta', '0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35'],
+  ['SPCX', 'SpaceX', '0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa'],
+  ['ANT', 'Anthropic', '0xbbB6c29bCc3a1028A2B54310DF73F4F7A3bcB373'],
+  ['MSTR', 'Strategy', '0xec262a75e413fAfD0dF80480274532C79D42da09'],
+  ['CRCL', 'Circle', '0xdF0992E440dD0be65BD8439b609d6D4366bf1CB5'],
+  ['COIN', 'Coinbase', '0x6330D8C3178a418788dF01a47479c0ce7CCF450b'],
+  ['AMD', 'AMD', '0x86923f96303D656E4aa86D9d42D1e57ad2023fdC'],
+  ['MU', 'Micron', '0xfF080c8ce2E5feadaCa0Da81314Ae59D232d4afD'],
 ].map(([symbol, name, token]) => ({ symbol, name, token }));

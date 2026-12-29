@@ -46,15 +46,14 @@ export async function poolPrices(ids) {
 }
 
 /**
- * Shares behind one wrapped token, by lower-case address. Dividends and splits move it: after a 10-for-1
- * split one token stands for 10 shares. A pool price means nothing until it is divided by this.
+ * Shares behind one stock token, by lower-case address. Dividends and splits move it: after an 8-for-1
+ * split one token stands for 8 shares. A pool price means nothing until it is divided by this.
  */
 export async function rates(tokens) {
-  const one = (10n ** 18n).toString(16).padStart(64, '0'); // convertToAssets(1e18)
-  const body = JSON.stringify(tokens.map((to, id) => ({ jsonrpc: '2.0', id, method: 'eth_call', params: [{ to, data: `0x07a2d13a${one}` }, 'latest'] })));
+  const body = JSON.stringify(tokens.map((to, id) => ({ jsonrpc: '2.0', id, method: 'eth_call', params: [{ to, data: '0xa60bf13d' }, 'latest'] }))); // uiMultiplier()
   for (const [i, url] of NETWORK.rpc.entries()) {
     try {
-      const rows = await (await get(url, { method: 'POST', headers: json, body }, 1)).json();
+      const rows = [await (await get(url, { method: 'POST', headers: json, body }, 1)).json()].flat();
       const out = Object.fromEntries(rows.filter((r) => /^0x[0-9a-f]{64}$/i.test(r.result)).map((r) => [tokens[r.id].toLowerCase(), num(Number(BigInt(r.result)) / 1e18)]));
       if (!Object.keys(out).length) throw new Error(`No share rates from ${new URL(url).host}`);
       return out;

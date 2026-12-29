@@ -32,7 +32,7 @@ export const contract = () => read('contract.json') ?? { address: null };
 const text = (hex) => { // ABI string, or the bytes32 some old tokens use
   try { const b = Buffer.from(hex.slice(2), 'hex'); const s = b.length >= 64 ? b.subarray(64, 64 + Number(BigInt(`0x${b.subarray(32, 64).toString('hex')}`))) : b; return s.toString('utf8').replace(/[^\x20-\x7e]/g, '').trim().slice(0, 40) || null; } catch { return null; }
 };
-/** Is there a contract at this address on Ink? Throws when no RPC answers. */
+/** Is there a contract at this address on Robinhood Chain? Throws when no RPC answers. */
 async function lookUp(to) {
   const body = JSON.stringify([['eth_getCode', [to, 'latest']], ['eth_call', [{ to, data: '0x95d89b41' }, 'latest']], ['eth_call', [{ to, data: '0x06fdde03' }, 'latest']]].map(([method, params], id) => ({ jsonrpc: '2.0', id, method, params })));
   for (const url of NETWORK.rpc) {
