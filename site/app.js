@@ -136,8 +136,8 @@ let ca = null;
 async function contract() {
   try { const r = await fetch('/api/contract'); if (!r.ok) return; const c = await r.json(); if (c.address === ca) return; ca = c.address; const a = $('ca-short');
     a.textContent = ca ? `${ca.slice(0, 6)}…${ca.slice(-4)}` : 'not published yet'; $('ca-copy').hidden = !ca;
-    if (ca) { a.href = `https://explorer.inkonchain.com/address/${ca}`; a.title = ca; a.setAttribute('aria-label', `Contract ${ca} on the Ink explorer`); } else for (const k of ['href', 'title', 'aria-label']) a.removeAttribute(k);
-    text('ca-foot', ca ? `Haltward contract on Ink: ${ca}. Any other address is not ours.` : 'Haltward has no token yet, so any token using this name is not ours.');
+    if (ca) { a.href = `https://robinhoodchain.blockscout.com/address/${ca}`; a.title = ca; a.setAttribute('aria-label', `Contract ${ca} on the Robinhood Chain explorer`); } else for (const k of ['href', 'title', 'aria-label']) a.removeAttribute(k);
+    text('ca-foot', ca ? `Haltward contract on Robinhood Chain: ${ca}. Any other address is not ours.` : 'Haltward has no token yet, so any token using this name is not ours.');
   } catch { /* asked again in a minute */ }
 }
 $('ca-copy').onclick = async () => { const b = $('ca-copy'); try { await navigator.clipboard.writeText(ca); b.textContent = 'Copied'; } catch { b.textContent = 'Failed'; } setTimeout(() => { b.textContent = 'Copy'; }, 1600); };

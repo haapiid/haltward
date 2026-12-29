@@ -1,6 +1,6 @@
 # haltward
 
-A signal board for tokenized-stock pools on [Ink](https://inkonchain.com), in your terminal.
+A signal board for tokenized-stock pools on [Robinhood Chain](https://docs.robinhood.com/chain/), in your terminal.
 
 A stock can stop trading while its token keeps going. When the pool price goes stale, arbitrage bots take the difference from liquidity providers. Haltward compares the pool, the perp and the exchange, checks the Nasdaq halt list, and tells you when a pool price should not be trusted.
 
@@ -40,9 +40,9 @@ haltward watch NVDA TSLA
 
 Set `NO_COLOR=1` to turn colors off. `status` exits with code 1 when no stock has a signal, so scripts can detect an outage.
 
-Covered: NVDA, TSLA, AAPL, SPCX, ANT, PLTR, MSTR and NFLX. These are wrapped xStocks on Ink. Stocks whose Ink pool is nearly empty are left out.
+Covered: NVDA, TSLA, AAPL, GOOGL, AMZN, META, SPCX, ANT, MSTR, CRCL, COIN, AMD and MU. These are Robinhood Stock Tokens. Only stocks with a perp and a deep, active pool are listed.
 
-Pool prices are shown per share. A wrapped token can stand for more than one share after a dividend or a split (one wrapped NFLX token is 10 shares), so Haltward reads the current rate from Ink and divides by it.
+Pool prices are shown per share. One token can stand for more than one share after a dividend or a split, so Haltward reads the current rate from Robinhood Chain and divides by it.
 
 ## Signals
 
@@ -60,9 +60,9 @@ The `FEE` column is the fee a pool would need at that moment to protect its liqu
 ## Limits
 
 - The 0.75% and 2% limits are starting values, not tuned ones.
-- The simulator models one sudden jump in a full-range pool. In a replay of 25 to 28 December 2026, a quiet holiday period, with one-minute perp prices, the same rules cut the bots' take by about 24%, far less than in the simulator.
+- The simulator models one sudden jump in a full-range pool. In a replay of 26 to 29 December 2026, a quiet holiday period, with one-minute perp prices, the same rules cut the bots' take by about 26%, far less than in the simulator.
 - If the reference price arrives after the bots, the fee saves nothing.
-- Token addresses come from the xStocks issuer's public list, read in December 2026.
+- Token addresses were checked on chain in December 2026: they all run the same Robinhood token contract. The list is fixed, so new stocks appear only in new versions.
 - A pool price is the last trade. In a quiet pool it can be minutes or hours old while the pool looks live.
 - Nasdaq sometimes refuses the halt list for a moment. Haltward retries, and shows `UNKNOWN` if it still has no recent list.
 - Exchange prices come from an unofficial Yahoo Finance endpoint that can change or stop at any time.
@@ -81,9 +81,9 @@ It opens on http://localhost:8095. The npm package holds only the command line t
 
 ## Data
 
-Pools: DexScreener and GeckoTerminal. Share rates: Ink public RPC. Perps: Hyperliquid. Exchange prices: Yahoo Finance. Halts: Nasdaq Trader. Your computer calls these services directly, and their terms apply.
+Pools: DexScreener and GeckoTerminal. Share rates: public Robinhood Chain RPCs. Perps: Hyperliquid. Exchange prices: Yahoo Finance. Halts: Nasdaq Trader. Your computer calls these services directly, and their terms apply.
 
-Haltward is not affiliated with any of them, or with Ink or xStocks. This is not financial advice.
+Haltward is not affiliated with any of them, or with Robinhood. This is not financial advice.
 
 ## License
 

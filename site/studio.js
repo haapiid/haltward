@@ -6,14 +6,14 @@ async function call(path, body) {
 }
 const WORDS = {
   password: 'Kata sandi salah.', locked: 'Terlalu banyak percobaan. Coba lagi 5 menit lagi.', offline: 'Server tidak menjawab. Pastikan Haltward sedang berjalan.',
-  address: 'Itu bukan alamat kontrak. Alamat diawali 0x dan panjangnya 42 karakter.', nocode: 'Tidak ada kontrak di alamat ini di jaringan Ink. Cek lagi: mungkin salah salin, alamat dompet, atau kontrak di jaringan lain.',
-  unchecked: 'Jaringan Ink tidak menjawab, jadi alamat ini belum bisa dicek.', signin: 'Sesi habis. Masuk lagi.',
+  address: 'Itu bukan alamat kontrak. Alamat diawali 0x dan panjangnya 42 karakter.', nocode: 'Tidak ada kontrak di alamat ini di Robinhood Chain. Cek lagi: mungkin salah salin, alamat dompet, atau kontrak di jaringan lain.',
+  unchecked: 'Robinhood Chain tidak menjawab, jadi alamat ini belum bisa dicek.', signin: 'Sesi habis. Masuk lagi.',
 };
 const words = (r) => WORDS[r.error] || 'Gagal. Coba lagi.';
 let shown = null;
 function show(c) {
   shown = c.address; const name = [c.name, c.symbol && `(${c.symbol})`].filter(Boolean).join(' ');
-  $('state').textContent = c.address ? `Tampil di website sekarang: ${name ? `${name}, ` : ''}${c.address}${c.checked ? '' : '. Belum terbukti ada di Ink.'}` : 'Belum ada CA. Website menulis “not published yet”.';
+  $('state').textContent = c.address ? `Tampil di website sekarang: ${name ? `${name}, ` : ''}${c.address}${c.checked ? '' : '. Belum terbukti ada di Robinhood Chain.'}` : 'Belum ada CA. Website menulis “not published yet”.';
   $('remove').hidden = !c.address; $('address').value = c.address || '';
 }
 async function open(signedIn) {
@@ -26,7 +26,7 @@ $('login').onsubmit = async (e) => {
   if (r.code !== 200) { say('login-msg', words(r), 'bad'); $('password').select(); return; } $('password').value = ''; say('login-msg'); say('msg'); open(true);
 };
 async function save(address, anyway = false) {
-  for (const b of ['save', 'anyway', 'remove']) $(b).disabled = true; say('msg', address ? 'Mengecek di jaringan Ink…' : 'Menghapus…');
+  for (const b of ['save', 'anyway', 'remove']) $(b).disabled = true; say('msg', address ? 'Mengecek di Robinhood Chain…' : 'Menghapus…');
   const r = await call('/api/studio/contract', { address, anyway }); for (const b of ['save', 'anyway', 'remove']) $(b).disabled = false;
   $('anyway').hidden = r.code !== 409;
   if (r.code === 200) { show(r); say('msg', address ? 'Tersimpan. CA sudah tampil di halaman depan.' : 'CA sudah dihapus dari halaman depan.', 'good'); } else if (r.code === 401) { await open(false); say('login-msg', words(r), 'bad'); } else say('msg', words(r), 'bad');

@@ -1,15 +1,15 @@
 {
   "name": "haltward",
-  "version": "0.1.1",
-  "description": "Live signal board for tokenized-stock pools on Ink: pool price vs perps vs exchange, trading halts, and an LP loss simulator.",
+  "version": "0.2.0",
+  "description": "Live signal board for tokenized-stock pools on Robinhood Chain: pool price vs perps vs exchange, trading halts, and an LP loss simulator.",
   "keywords": [
     "tokenized-stocks",
     "trading-halt",
     "liquidity",
     "amm",
     "defi",
-    "ink",
-    "xstocks",
+    "robinhood-chain",
+    "stock-tokens",
     "cli"
   ],
   "license": "MIT",

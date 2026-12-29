@@ -71,7 +71,7 @@ test('old prices and a dead halt feed never read as clear', () => {
   assert.equal(m.snapshot(now).stocks[0].state, 'unknown');
   put('exchange:NVDA', { price: 100, at: now, opens: now, closes: now });
   assert.equal(m.snapshot(now).stocks[0].state, 'unknown'); // no share rate yet
-  put('rates', { [m.stocks[0].token]: 10 }); assert.equal(m.snapshot(now).stocks[0].pool, 100);
+  put('rates', { [m.stocks[0].token.toLowerCase()]: 10 }); assert.equal(m.snapshot(now).stocks[0].pool, 100);
   assert.equal(m.snapshot(now).stocks[0].state, 'clear');
   assert.equal(m.snapshot(now + 100e3).stocks[0].state, 'unknown');
   m.cache.delete('halts'); assert.equal(m.snapshot(now).stocks[0].state, 'unknown');
