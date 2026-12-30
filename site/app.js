@@ -71,6 +71,12 @@ for (const id of ['jump', 'tvl', 'error']) $(id).addEventListener('input', () =>
 async function replay() { try { const r = await (await fetch('/results.json')).json(); results = r.resolution.steps.map((s) => ({ name: s.minutes === 60 ? 'Hourly' : `${s.minutes} min`, cut: Math.max(0, 1 - s.guard / s.flat) })); text('found', `Prices from ${r.resolution.from} to ${r.resolution.to}, a short holiday week.`); chart(); } catch { text('found', 'Results are not available. Run node backtest/run.mjs.'); } }
 async function recording() { try { const r = await fetch('/recording.json'); if (!r.ok) return; const s = await r.json(); $('rec-row').hidden = false; text('recording', `${Date.now() - s.last < 18e4 ? 'Recording now' : 'Recording is paused'}: ${s.count.toLocaleString('en-US')} minutes saved since ${new Date(s.first).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}.`); } catch { /* optional line */ } }
 
+/* Demo video: loads only when asked for, stops when it leaves the screen */
+const video = $('video');
+$('play').onclick = () => { $('play').hidden = true; video.controls = true; video.removeAttribute('tabindex'); video.play().catch(() => {}); video.focus({ preventScroll: true }); };
+video.onended = () => { video.controls = false; $('play').hidden = false; };
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && !document.fullscreenElement) video.pause(); }, { threshold: .2 }).observe(video);
+
 /* Halts */
 const ny = (t) => (t ? new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '—');
 const live = () => data.halts.filter((h) => !h.resumes || h.resumes > data.now); let haltKey = '';
@@ -127,7 +133,7 @@ addEventListener('wheel', (e) => {
   if (g.mode === 'mouse' ? since > 260 : fresh || push) { g.low = g.soft; turn(dir); }
 }, { passive: false });
 addEventListener('keydown', (e) => {
-  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || !snaps()) return; const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key]; if (!dir || e.target.closest?.('input') || (e.key === ' ' && e.target.closest?.('button, a')) || inner(e.target, dir)) return; e.preventDefault(); if (performance.now() - turned > (e.repeat ? 500 : 150)) turn(dir);
+  if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || !snaps()) return; const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key]; if (!dir || e.target.closest?.('input, video') || (e.key === ' ' && e.target.closest?.('button, a')) || inner(e.target, dir)) return; e.preventDefault(); if (performance.now() - turned > (e.repeat ? 500 : 150)) turn(dir);
 });
 for (const im of $$('.cut')) im.decode?.().catch(() => {});
 
